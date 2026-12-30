@@ -1,0 +1,47 @@
+{
+  "name": "@nudge-ai/chat-ui",
+  "version": "0.1.0",
+  "description": "Embeddable React AI agent chat component library with 3-column workspace shell, streaming SSE transport, and scoped design tokens.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist",
+    "THIRD_PARTY_LICENSES.txt",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup && node scripts/build-styles.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "typecheck:dts": "tsc --noEmit false --declaration --emitDeclarationOnly --declarationDir dist -p tsconfig.json",
+    "test": "jest --runInBand"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "motion": "^14.2.0",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1"
+  }
+}

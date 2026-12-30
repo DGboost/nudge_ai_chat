@@ -1,0 +1,321 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family:
+    "Pretendard Variable",
+    Pretendard,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Apple SD Gothic Neo",
+    "Segoe UI",
+    Roboto,
+    "Noto Sans KR",
+    sans-serif;
+}
+
+.demo-app {
+  --demo-bg: #eef1f5;
+  --demo-bar-bg: #ffffff;
+  --demo-bar-border: rgba(17, 18, 20, 0.1);
+  --demo-ink: #111214;
+  --demo-muted: #52555c;
+  --demo-host-accent: #2563eb;
+  --demo-host-card: #ffffff;
+
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background: var(--demo-bg);
+  color: var(--demo-ink);
+}
+
+.demo-app.is-dark {
+  --demo-bg: #090a0d;
+  --demo-bar-bg: #131418;
+  --demo-bar-border: rgba(255, 255, 255, 0.1);
+  --demo-ink: #f3f4f6;
+  --demo-muted: #a8adb6;
+  --demo-host-accent: #60a5fa;
+  --demo-host-card: #16181e;
+}
+
+.demo-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 8px 14px;
+  background: var(--demo-bar-bg);
+  border-bottom: 1px solid var(--demo-bar-border);
+  flex-shrink: 0;
+}
+
+.demo-toolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.demo-toolbar-brand {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--demo-ink);
+  margin-right: 4px;
+}
+
+.demo-segmented {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 8px;
+  border: 1px solid var(--demo-bar-border);
+  background: rgba(128, 128, 136, 0.08);
+  gap: 2px;
+}
+
+.demo-segmented button {
+  border: 0;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  background: transparent;
+  color: var(--demo-muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.demo-segmented button.is-active {
+  background: var(--demo-ink);
+  color: var(--demo-bar-bg);
+}
+
+.demo-sse-input-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.demo-sse-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--demo-muted);
+}
+
+.demo-sse-input {
+  width: 190px;
+  max-width: 100%;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 7px;
+  border: 1px solid var(--demo-bar-border);
+  background: var(--demo-bar-bg);
+  color: var(--demo-ink);
+  font-size: 12px;
+}
+
+.demo-user-select {
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 7px;
+  border: 1px solid var(--demo-bar-border);
+  background: var(--demo-bar-bg);
+  color: var(--demo-ink);
+  font-size: 12px;
+}
+
+.demo-warning-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 14px;
+  font-size: 12px;
+  background: rgba(180, 83, 9, 0.12);
+  color: #92400e;
+  border-bottom: 1px solid rgba(180, 83, 9, 0.25);
+  flex-shrink: 0;
+}
+
+.demo-app.is-dark .demo-warning-strip {
+  color: #fcd34d;
+}
+
+.demo-warning-strip button {
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  padding: 2px 8px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.demo-error-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 14px;
+  font-size: 12px;
+  background: #fef2f2;
+  color: #b91c1c;
+  border-bottom: 1px solid rgba(185, 28, 28, 0.22);
+  flex-shrink: 0;
+}
+
+.demo-app.is-dark .demo-error-strip {
+  background: rgba(185, 28, 28, 0.18);
+  color: #fca5a5;
+  border-bottom-color: rgba(248, 113, 113, 0.3);
+}
+
+.demo-error-strip button {
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  padding: 2px 8px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.demo-stage {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  overflow: hidden;
+}
+
+.demo-shell-frame {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Host-embedded mode demonstrates safe coexistence with host styles */
+.demo-host-page {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 16px;
+  padding: 16px;
+  overflow: hidden;
+}
+
+.demo-host-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  border-radius: 14px;
+  background: var(--demo-host-card);
+  border: 1px solid var(--demo-bar-border);
+  overflow-y: auto;
+}
+
+.demo-host-badge {
+  align-self: flex-start;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--demo-host-accent);
+  background: rgba(37, 99, 235, 0.12);
+}
+
+.demo-host-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.demo-host-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--demo-muted);
+}
+
+.demo-host-nav {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.demo-host-nav li {
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--demo-muted);
+}
+
+.demo-host-nav li.is-current {
+  background: rgba(37, 99, 235, 0.12);
+  color: var(--demo-host-accent);
+  font-weight: 600;
+}
+
+.demo-host-kpi {
+  margin-top: auto;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px dashed var(--demo-bar-border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--demo-muted);
+}
+
+.demo-host-kpi strong {
+  color: var(--demo-ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.demo-host-embed-card {
+  display: flex;
+  min-height: 0;
+  min-width: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--demo-bar-border);
+  background: var(--demo-host-card);
+  box-shadow: 0 8px 28px -12px rgba(0, 0, 0, 0.16);
+}
+
+@media (max-width: 900px) {
+  .demo-host-page {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 8px;
+    gap: 8px;
+  }
+
+  .demo-host-sidebar {
+    display: none;
+  }
+}

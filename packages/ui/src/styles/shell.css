@@ -1,0 +1,784 @@
+/* AffectUI Inset 3-Column App Shell — Light & Dark neutral design tokens.
+ * All text and interactive contrast verified >= 4.5:1 WCAG AA in both themes.
+ */
+
+.ai-chat-root {
+  --affect-shell-bg: #f5f5f6;
+  --affect-pane-bg: #ffffff;
+  --affect-pane-border: rgba(17, 18, 20, 0.085);
+  --affect-divider: rgba(17, 18, 20, 0.08);
+  --affect-ink: #111214;
+  --affect-ink-muted: #52555c;
+  --affect-ink-subtle: #5d6169;
+  --affect-hover: rgba(17, 18, 20, 0.045);
+  --affect-active: rgba(17, 18, 20, 0.075);
+  --affect-active-hover: rgba(17, 18, 20, 0.11);
+  --affect-input-bg: #ffffff;
+  --affect-input-border: rgba(17, 18, 20, 0.11);
+  --affect-mark-bg: #111214;
+  --affect-mark-fg: #ffffff;
+  --affect-danger: #b91c1c;
+  --affect-danger-bg: rgba(185, 28, 28, 0.09);
+}
+
+.ai-chat-root.affect-app-shell {
+  --affect-shell-bg: #f5f5f6;
+  --affect-pane-bg: #ffffff;
+  --affect-pane-border: rgba(17, 18, 20, 0.085);
+  --affect-divider: rgba(17, 18, 20, 0.08);
+  --affect-ink: #111214;
+  --affect-ink-muted: #52555c;
+  --affect-ink-subtle: #5d6169;
+  --affect-hover: rgba(17, 18, 20, 0.045);
+  --affect-active: rgba(17, 18, 20, 0.075);
+  --affect-active-hover: rgba(17, 18, 20, 0.11);
+  --affect-input-bg: #ffffff;
+  --affect-input-border: rgba(17, 18, 20, 0.11);
+  --affect-mark-bg: #111214;
+  --affect-mark-fg: #ffffff;
+  --affect-danger: #b91c1c;
+  --affect-danger-bg: rgba(185, 28, 28, 0.09);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  font-family: var(--ai-chat-font-family, "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", Roboto, "Noto Sans KR", sans-serif);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--affect-shell-bg);
+  color: var(--affect-ink);
+}
+
+html[data-theme="dark"] .ai-chat-root:not([data-theme="light"]),
+.dark .ai-chat-root:not([data-theme="light"]),
+[data-theme="dark"] .ai-chat-root:not([data-theme="light"]),
+.ai-chat-root[data-theme="dark"] {
+  --affect-shell-bg: #0e0e10;
+  --affect-pane-bg: #161618;
+  --affect-pane-border: rgba(255, 255, 255, 0.085);
+  --affect-divider: rgba(255, 255, 255, 0.08);
+  --affect-ink: #f3f4f6;
+  --affect-ink-muted: #a8adb6;
+  --affect-ink-subtle: #9499a4;
+  --affect-hover: rgba(255, 255, 255, 0.06);
+  --affect-active: rgba(255, 255, 255, 0.1);
+  --affect-active-hover: rgba(255, 255, 255, 0.14);
+  --affect-input-bg: #19191c;
+  --affect-input-border: rgba(255, 255, 255, 0.11);
+  --affect-mark-bg: #f3f4f6;
+  --affect-mark-fg: #111214;
+  --affect-danger: #f87171;
+  --affect-danger-bg: rgba(248, 113, 113, 0.14);
+}
+
+.ai-chat-root .affect-shell-grid {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  align-items: stretch;
+  position: relative;
+}
+
+@media (min-width: 1200px) {
+  .ai-chat-root .affect-shell-grid {
+    grid-template-columns: 56px minmax(0, 1fr) 0px;
+    transition: grid-template-columns 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .ai-chat-root .affect-shell-grid.is-left-open {
+    grid-template-columns: 252px minmax(0, 1fr) 0px;
+  }
+
+  .ai-chat-root .affect-shell-grid.is-right-open {
+    grid-template-columns: 56px minmax(0, 1fr) 356px;
+  }
+
+  .ai-chat-root .affect-shell-grid.is-left-open.is-right-open {
+    grid-template-columns: 252px minmax(0, 1fr) 356px;
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1360px) {
+  .ai-chat-root .affect-shell-grid.is-right-open {
+    grid-template-columns: 56px minmax(0, 1fr) 324px;
+  }
+
+  .ai-chat-root .affect-shell-grid.is-left-open.is-right-open {
+    grid-template-columns: 240px minmax(0, 1fr) 324px;
+  }
+}
+
+/* ── Left Sidebar Pane ── */
+
+.ai-chat-root .affect-left-sidebar {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  background: var(--affect-shell-bg);
+  color: var(--affect-ink);
+  overflow: hidden;
+}
+
+.ai-chat-root .affect-left-sidebar.is-mobile {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: min(272px, calc(100vw - 40px));
+  z-index: 1250;
+  box-shadow: 12px 0 36px rgba(0, 0, 0, 0.24);
+  border-right: 1px solid var(--affect-pane-border);
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1), visibility 220ms;
+}
+
+.ai-chat-root .affect-left-sidebar.is-mobile.is-open {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+.ai-chat-root .affect-left-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1220;
+  background: rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(2px);
+}
+
+.ai-chat-root .affect-left-inner {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  padding: 10px 10px 8px;
+  gap: 6px;
+  overflow: hidden;
+}
+
+.ai-chat-root .affect-left-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  height: 30px;
+  padding: 0 4px;
+  flex-shrink: 0;
+}
+
+.ai-chat-root .affect-left-top-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.ai-chat-root .affect-brand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 6px 3px 3px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--affect-ink);
+  cursor: pointer;
+  min-width: 0;
+  transition: background-color 120ms ease;
+}
+
+.ai-chat-root .affect-brand-btn:hover {
+  background: var(--affect-hover);
+}
+
+.ai-chat-root .affect-brand-btn:focus-visible,
+.ai-chat-root .affect-shell-icon-btn:focus-visible,
+.ai-chat-root .affect-rail-btn:focus-visible {
+  outline: 2px solid var(--affect-ink);
+  outline-offset: 2px;
+}
+
+.ai-chat-root .affect-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: var(--affect-mark-bg);
+  color: var(--affect-mark-fg);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+}
+
+.ai-chat-root .affect-brand-name {
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: var(--affect-ink);
+  white-space: nowrap;
+}
+
+.ai-chat-root .affect-shell-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--affect-ink-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+  padding: 0;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.ai-chat-root .affect-shell-icon-btn:hover {
+  background: var(--affect-hover);
+  color: var(--affect-ink);
+}
+
+.ai-chat-root .affect-left-nav {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding-right: 1px;
+}
+
+.ai-chat-root .affect-left-footer {
+  flex-shrink: 0;
+  padding-top: 4px;
+}
+
+/* ── Desktop Collapsed Icon Rail (56px) ── */
+
+.ai-chat-root .affect-icon-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 56px;
+  flex-shrink: 0;
+  height: 100%;
+  min-height: 0;
+  padding: 12px 0 10px;
+  gap: 6px;
+}
+
+.ai-chat-root .affect-rail-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+}
+
+.ai-chat-root .affect-rail-divider {
+  width: 24px;
+  height: 1px;
+  background: var(--affect-divider);
+  margin: 4px 0;
+}
+
+.ai-chat-root .affect-rail-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--affect-ink-muted);
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.ai-chat-root .affect-rail-btn:hover {
+  background: var(--affect-hover);
+  color: var(--affect-ink);
+}
+
+.ai-chat-root .affect-rail-btn.is-active {
+  background: var(--affect-active);
+  color: var(--affect-ink);
+}
+
+.ai-chat-root .affect-rail-logo-toggle {
+  position: relative;
+  flex-shrink: 0;
+  color: var(--affect-ink);
+  transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+}
+
+.ai-chat-root .affect-rail-logo-layer {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transition: opacity 140ms ease, transform 140ms ease;
+}
+
+.ai-chat-root .affect-rail-logo-mark {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.ai-chat-root .affect-rail-expand-icon {
+  opacity: 0;
+  transform: scale(0.84);
+}
+
+@media (any-hover: none) {
+  .ai-chat-root .affect-rail-logo-toggle {
+    background: var(--affect-hover);
+    box-shadow: inset 0 0 0 1px var(--affect-pane-border);
+  }
+}
+
+@media (any-hover: hover) {
+  .ai-chat-root .affect-rail-logo-toggle {
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .ai-chat-root .affect-rail-logo-toggle:hover {
+    background: var(--affect-active);
+    color: var(--affect-ink);
+    box-shadow: inset 0 0 0 1px var(--affect-pane-border);
+  }
+
+  .ai-chat-root .affect-rail-logo-toggle:hover .affect-rail-logo-mark {
+    opacity: 0;
+    transform: scale(0.84);
+  }
+
+  .ai-chat-root .affect-rail-logo-toggle:hover .affect-rail-expand-icon {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.ai-chat-root .affect-rail-logo-toggle:focus-visible {
+  background: var(--affect-active);
+  color: var(--affect-ink);
+  box-shadow: inset 0 0 0 1px var(--affect-pane-border);
+}
+
+.ai-chat-root .affect-rail-logo-toggle:active {
+  background: var(--affect-active-hover);
+}
+
+.ai-chat-root .affect-rail-logo-toggle:focus-visible .affect-rail-logo-mark,
+.ai-chat-root .affect-rail-logo-toggle:active .affect-rail-logo-mark {
+  opacity: 0;
+  transform: scale(0.84);
+}
+
+.ai-chat-root .affect-rail-logo-toggle:focus-visible .affect-rail-expand-icon,
+.ai-chat-root .affect-rail-logo-toggle:active .affect-rail-expand-icon {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.ai-chat-root .affect-rail-footer {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ── Quick Search & Primary New Chat inside Left Sidebar ── */
+
+.ai-chat-root .affect-sidebar-search {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 9px;
+  border-radius: 8px;
+  border: 1px solid var(--affect-input-border);
+  background: var(--affect-input-bg);
+  flex-shrink: 0;
+}
+
+.ai-chat-root .affect-sidebar-search:focus-within {
+  border-color: var(--affect-ink-muted);
+}
+
+.ai-chat-root .affect-sidebar-search-icon {
+  color: var(--affect-ink-subtle);
+  flex-shrink: 0;
+}
+
+.ai-chat-root .affect-sidebar-search-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--affect-ink);
+  font-size: 12.5px;
+  outline: none;
+}
+
+.ai-chat-root .affect-sidebar-search-input::placeholder {
+  color: var(--affect-ink-subtle);
+}
+
+.ai-chat-root .affect-sidebar-search-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--affect-ink-muted);
+  cursor: pointer;
+  padding: 0;
+}
+
+.ai-chat-root .affect-new-chat-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 30px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--affect-ink);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  flex-shrink: 0;
+  transition: background-color 120ms ease;
+}
+
+.ai-chat-root .affect-new-chat-btn:hover {
+  background: var(--affect-hover);
+}
+
+.ai-chat-root .affect-new-chat-btn.is-active {
+  background: var(--affect-active);
+  font-weight: 600;
+}
+
+.ai-chat-root .affect-new-chat-btn:focus-visible {
+  outline: 2px solid var(--affect-ink);
+  outline-offset: -2px;
+}
+
+/* ── Recent AI Chats inside Left Sidebar ── */
+
+.ai-chat-root .affect-recent-section {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--affect-divider);
+}
+
+.ai-chat-root .affect-recent-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px 2px;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--affect-ink-subtle);
+}
+
+.ai-chat-root .affect-recent-empty {
+  margin: 0;
+  padding: 4px 10px;
+  font-size: 12px;
+  color: var(--affect-ink-subtle);
+}
+
+.ai-chat-root .affect-recent-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.ai-chat-root .affect-recent-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: 8px;
+  transition: background-color 120ms ease;
+}
+
+.ai-chat-root .affect-recent-item:hover,
+.ai-chat-root .affect-recent-item:focus-within {
+  background: var(--affect-hover);
+}
+
+.ai-chat-root .affect-recent-item.is-active {
+  background: var(--affect-active);
+}
+
+.ai-chat-root .affect-recent-select-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 1;
+  min-width: 0;
+  min-height: 28px;
+  padding: 3px 8px 3px 10px;
+  border: 0;
+  background: transparent;
+  color: var(--affect-ink);
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ai-chat-root .affect-recent-select-btn:focus-visible {
+  outline: 2px solid var(--affect-ink);
+  outline-offset: -2px;
+  border-radius: 8px;
+}
+
+.ai-chat-root .affect-recent-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  min-width: 0;
+}
+
+.ai-chat-root .affect-recent-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  padding-right: 4px;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.ai-chat-root .affect-recent-item:hover .affect-recent-actions,
+.ai-chat-root .affect-recent-item:focus-within .affect-recent-actions,
+.ai-chat-root .affect-recent-item.is-active .affect-recent-actions {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .ai-chat-root .affect-recent-actions {
+    opacity: 1;
+  }
+}
+
+.ai-chat-root .affect-recent-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--affect-ink-muted);
+  cursor: pointer;
+  padding: 0;
+}
+
+.ai-chat-root .affect-recent-action-btn:hover {
+  background: var(--affect-active);
+  color: var(--affect-ink);
+}
+
+.ai-chat-root .affect-recent-action-btn.is-danger:hover {
+  background: var(--affect-danger-bg);
+  color: var(--affect-danger);
+}
+
+.ai-chat-root .affect-recent-action-btn:focus-visible {
+  outline: 2px solid var(--affect-ink);
+  outline-offset: 1px;
+}
+
+.ai-chat-root .affect-recent-rename-input {
+  width: 100%;
+  height: 30px;
+  margin: 2px 4px;
+  padding: 0 8px;
+  border-radius: 7px;
+  border: 1px solid var(--affect-ink-muted);
+  background: var(--affect-input-bg);
+  color: var(--affect-ink);
+  font-size: 12.5px;
+  outline: none;
+}
+
+/* ── Center Main Inset Surface & Right Slot ── */
+
+.ai-chat-root .affect-main-surface {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  margin: 6px;
+  border: 1px solid var(--affect-pane-border);
+  border-radius: 14px;
+  background: var(--affect-pane-bg);
+  overflow: hidden;
+}
+
+@media (min-width: 1200px) {
+  .ai-chat-root .affect-main-surface {
+    margin: 8px;
+    margin-left: 0;
+  }
+}
+
+.ai-chat-root .affect-mobile-open-btn {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  border: 1px solid var(--affect-pane-border);
+  background: var(--affect-pane-bg);
+  color: var(--affect-ink);
+  cursor: pointer;
+  padding: 0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.ai-chat-root .affect-mobile-open-btn:hover {
+  background: var(--affect-hover);
+}
+
+.ai-chat-root .affect-mobile-open-btn:focus-visible {
+  outline: 2px solid var(--affect-ink);
+  outline-offset: 2px;
+}
+
+.ai-chat-root .affect-workarea-open-btn {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--affect-ink-muted);
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.ai-chat-root .affect-workarea-open-btn:hover {
+  background: var(--affect-hover);
+  border-color: var(--affect-pane-border);
+  color: var(--affect-ink);
+}
+
+.ai-chat-root .affect-workarea-open-btn:focus-visible {
+  outline: 2px solid var(--affect-ink);
+  outline-offset: 2px;
+}
+
+.ai-chat-root .affect-right-slot {
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* On < 1200px, WorkAreaPanel renders as a fixed overlay drawer; remove the slot from grid row flow
+ * so the main surface always fills 100% of the viewport height with zero empty second row (Non-blocking #3). */
+@media (max-width: 1199px) {
+  .ai-chat-root .affect-right-slot {
+    position: fixed;
+    inset: 0;
+    z-index: 1280;
+    width: 0;
+    height: 0;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .ai-chat-root .affect-right-slot:not(.is-open) {
+    display: none;
+  }
+
+  .ai-chat-root .affect-right-slot.is-open > * {
+    pointer-events: auto;
+  }
+}
+
+@media (min-width: 1200px) {
+  .ai-chat-root .affect-right-slot.is-open {
+    padding: 8px 8px 8px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-chat-root .affect-shell-grid,
+.ai-chat-root .affect-left-sidebar.is-mobile,
+.ai-chat-root .affect-brand-btn,
+.ai-chat-root .affect-shell-icon-btn,
+.ai-chat-root .affect-rail-btn,
+.ai-chat-root .affect-rail-logo-toggle,
+.ai-chat-root .affect-rail-logo-layer,
+.ai-chat-root .affect-new-chat-btn,
+.ai-chat-root .affect-recent-item,
+.ai-chat-root .affect-recent-actions,
+.ai-chat-root .affect-workarea-open-btn {
+    transition: none !important;
+  }
+
+  .ai-chat-root .affect-rail-logo-mark,
+.ai-chat-root .affect-rail-expand-icon,
+.ai-chat-root .affect-rail-logo-toggle:hover .affect-rail-logo-mark,
+.ai-chat-root .affect-rail-logo-toggle:focus-visible .affect-rail-logo-mark,
+.ai-chat-root .affect-rail-logo-toggle:active .affect-rail-logo-mark,
+.ai-chat-root .affect-rail-logo-toggle:hover .affect-rail-expand-icon,
+.ai-chat-root .affect-rail-logo-toggle:focus-visible .affect-rail-expand-icon,
+.ai-chat-root .affect-rail-logo-toggle:active .affect-rail-expand-icon {
+    transform: none !important;
+  }
+}
